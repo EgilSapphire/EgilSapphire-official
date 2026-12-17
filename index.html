@@ -2,67 +2,768 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Egil=Sapphire(エジル=サファイア) 公式サイト</title>
-<meta name="description" content="VRChatイベント「Egil=Sapphire(エジル=サファイア)」の公式サイト。隔週水曜日 22:55〜開催。">
-<link rel="icon" href="assets/logo-stacked.webp">
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="VRChat 1対1個室イベント SecretSpace【Egil=Sapphire】（エジル=サファイア）公式サイト。隔週水曜日22:55〜、海中深くの隠れ家で海の乙女達がお迎えします。">
+<link rel="icon" href="data:,">
+<title>Egil=Sapphire（エジル=サファイア）｜SecretSpace 公式サイト</title>
+<style>
+:root{
+--bg:#04101f;
+--bg2:#071a30;
+--panel:rgba(13,38,66,.72);
+--panel-solid:#0a213c;
+--line:rgba(174,205,235,.28);
+--line-soft:rgba(174,205,235,.16);
+--ink:#eef4fb;
+--ink-dim:#b9cadd;
+--ink-faint:#8fa8c2;
+--pearl:#f4f7fb;
+--silver:#c9d6e6;
+--sapphire:#2f6fb8;
+--sapphire-bright:#6fb1e8;
+--aqua:#9fd8e8;
+--radius:18px;
+--serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","MS PMincho","MS Mincho",serif;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+background:
+radial-gradient(1100px 620px at 50% -180px, rgba(47,111,184,.42), rgba(47,111,184,0) 62%),
+radial-gradient(760px 520px at 88% 32%, rgba(28,84,140,.30), rgba(28,84,140,0) 65%),
+radial-gradient(700px 560px at 8% 68%, rgba(18,60,104,.34), rgba(18,60,104,0) 65%),
+linear-gradient(180deg,var(--bg2) 0%,var(--bg) 340px,#030b16 100%);
+color:var(--ink);
+font-family:var(--serif);
+line-height:1.85;
+-webkit-font-smoothing:antialiased;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+overflow-x:hidden;
+}
+a{color:var(--aqua)}
+button{font:inherit;cursor:pointer;min-height:44px}
+img{max-width:100%}
+
+/* ---- bubbles (subtle) ---- */
+.bubbles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bubbles span{
+position:absolute;bottom:-60px;border-radius:50%;
+border:1px solid rgba(190,220,248,.35);
+background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.5),rgba(255,255,255,.04) 55%);
+animation:rise linear infinite;opacity:0;
+}
+@keyframes rise{
+0%{transform:translateY(0) translateX(0);opacity:0}
+12%{opacity:.55}
+88%{opacity:.35}
+100%{transform:translateY(-112vh) translateX(18px);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.bubbles{display:none}
+*{animation:none!important;transition:none!important}
+}
+
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px 72px}
+
+/* ---- tab nav ---- */
+.tabs{
+position:sticky;top:0;z-index:20;
+display:flex;justify-content:center;gap:6px;
+padding:14px 0 10px;
+background:linear-gradient(180deg,rgba(4,16,31,.94) 72%,rgba(4,16,31,0));
+}
+.tabs a{
+display:inline-flex;align-items:center;min-height:44px;
+padding:6px 22px;border-radius:999px;
+color:var(--ink-dim);text-decoration:none;letter-spacing:.22em;font-size:.92rem;
+border:1px solid transparent;transition:color.2s,border-color.2s,background.2s;
+}
+.tabs a:hover{color:var(--pearl)}
+.tabs a[aria-current="page"]{
+color:var(--pearl);border-color:var(--line);
+background:rgba(47,111,184,.22);
+}
+
+/* ---- hero ---- */
+.hero{text-align:center;padding:44px 0 8px}
+.hero .kicker{
+margin:0;font-family:var(--sans);font-size:.78rem;letter-spacing:.52em;
+text-indent:.52em;color:var(--sapphire-bright);
+}
+.hero .kicker +.kicker{margin-top:6px;color:var(--ink-faint);letter-spacing:.42em;text-indent:.42em}
+.hero h1{
+margin:18px 0 4px;font-weight:600;
+font-size:clamp(2.5rem,9vw,4.6rem);line-height:1.15;letter-spacing:.04em;
+color:var(--pearl);
+text-shadow:0 0 34px rgba(111,177,232,.45),0 2px 18px rgba(0,0,0,.5);
+}
+.hero .reading{margin:0;color:var(--ink-dim);letter-spacing:.34em;text-indent:.34em;font-size:.95rem}
+.gem{display:flex;align-items:center;gap:14px;justify-content:center;margin:30px auto 26px;max-width:420px}
+.gem::before,.gem::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line))}
+.gem::after{background:linear-gradient(90deg,var(--line),transparent)}
+.gem i{
+width:11px;height:11px;transform:rotate(45deg);flex:none;
+background:linear-gradient(135deg,#bfe0fb,#2f6fb8 60%,#173f6e);
+box-shadow:0 0 14px rgba(111,177,232,.8);
+}
+.worldview{
+max-width:640px;margin:26px auto 0;color:var(--ink-dim);font-size:.98rem;
+}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 6px;padding:0;list-style:none}
+.chips li{
+font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:var(--silver);
+border:1px solid var(--line-soft);border-radius:999px;padding:6px 16px;
+background:rgba(13,38,66,.5);
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{
+display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+padding:10px 34px;border-radius:999px;text-decoration:none;letter-spacing:.18em;
+font-size:.95rem;transition:background.2s,border-color.2s,color.2s;
+}
+.btn-primary{
+color:#06182e;font-weight:600;border:1px solid rgba(220,238,255,.7);
+background:linear-gradient(180deg,#eef6ff,#bcd8f2);
+box-shadow:0 6px 24px rgba(47,111,184,.45);
+}
+.btn-primary:hover{background:linear-gradient(180deg,#ffffff,#cfe6fa)}
+.btn-ghost{color:var(--pearl);border:1px solid var(--line);background:rgba(13,38,66,.45)}
+.btn-ghost:hover{border-color:var(--sapphire-bright);background:rgba(47,111,184,.25)}
+[hidden]{display:none!important}
+
+/* ---- sections ---- */
+section{margin-top:74px}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head .en{
+display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.5em;text-indent:.5em;
+color:var(--sapphire-bright);margin-bottom:8px;
+}
+.sec-head h2{margin:0;font-size:1.65rem;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:var(--pearl)}
+.sec-head .rule{width:54px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,transparent,var(--sapphire-bright),transparent)}
+.panel{
+background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+padding:30px clamp(20px,5vw,42px);
+box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(220,238,255,.08);
+}
+.panel p{margin:0 0 1em;color:var(--ink-dim)}
+.panel p:last-child{margin-bottom:0}
+.panel strong{color:var(--pearl);font-weight:600}
+.note{font-family:var(--sans);font-size:.8rem;color:var(--ink-faint);line-height:1.7}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.fact{
+border:1px solid var(--line-soft);border-radius:14px;padding:18px 16px;text-align:center;
+background:rgba(7,26,48,.55);
+}
+.fact .label{display:block;font-family:var(--sans);font-size:.72rem;letter-spacing:.3em;text-indent:.3em;color:var(--ink-faint);margin-bottom:8px}
+.fact .value{color:var(--pearl);font-size:1.02rem;letter-spacing:.06em}
+
+/* next event */
+.next-event{text-align:center}
+.next-event .when{
+font-size:clamp(1.25rem,4.6vw,1.7rem);color:var(--pearl);letter-spacing:.1em;margin:6px 0 4px;
+}
+.next-event .sub{color:var(--ink-dim);margin:0}
+.next-event .next-date{font-size:1.08rem;color:var(--aqua);letter-spacing:.08em;margin:14px 0 0}
+.empty-state{text-align:center}
+.empty-state p{margin:0 0 8px;color:var(--ink-dim)}
+.empty-state p:first-child{color:var(--pearl);letter-spacing:.14em}
+
+/* announcements */
+.news{list-style:none;margin:0;padding:0}
+.news li{padding:18px 2px;border-bottom:1px solid var(--line-soft)}
+.news li:first-child{padding-top:2px}
+.news li:last-child{border-bottom:none;padding-bottom:2px}
+.news time{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;color:var(--sapphire-bright)}
+.news h3{margin:4px 0 4px;font-size:1.05rem;font-weight:600;color:var(--pearl);letter-spacing:.06em}
+.news p{margin:0;color:var(--ink-dim);font-size:.94rem;white-space:pre-wrap;word-break:break-word}
+
+/* how to join */
+.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;gap:14px}
+.steps li{
+display:flex;gap:16px;align-items:flex-start;
+border:1px solid var(--line-soft);border-radius:14px;padding:18px 20px;background:rgba(7,26,48,.55);
+}
+.steps .num{
+counter-increment:step;flex:none;width:34px;height:34px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;margin-top:3px;
+border:1px solid var(--line);color:var(--aqua);font-family:var(--sans);font-size:.9rem;
+background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.28),rgba(47,111,184,.25) 62%);
+}
+.steps .num::before{content:counter(step)}
+.steps h3{margin:2px 0 4px;font-size:1rem;font-weight:600;color:var(--pearl);letter-spacing:.08em}
+.steps p{margin:0;color:var(--ink-dim);font-size:.94rem}
+
+/* cast */
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.cast-card{
+background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+overflow:hidden;box-shadow:0 16px 38px rgba(0,0,0,.35);
+}
+.cast-toggle{
+display:block;width:100%;padding:0;border:none;background:none;color:inherit;text-align:center;
+}
+.cast-photo{
+aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;overflow:hidden;
+background:
+radial-gradient(240px 200px at 50% 22%,rgba(159,216,232,.35),rgba(159,216,232,0) 70%),
+linear-gradient(180deg,#123a63,#081c33);
+color:var(--ink-faint);font-family:var(--sans);font-size:.78rem;letter-spacing:.24em;
+}
+.cast-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cast-name{
+display:block;padding:16px 14px 4px;font-size:1.12rem;letter-spacing:.12em;color:var(--pearl);
+}
+.cast-hint{
+display:block;padding:0 14px 16px;font-family:var(--sans);font-size:.72rem;
+letter-spacing:.2em;color:var(--ink-faint);
+}
+.cast-detail{border-top:1px solid var(--line-soft);padding:20px 22px 24px;text-align:left}
+.cast-detail .field-label{
+display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.34em;
+color:var(--sapphire-bright);margin-bottom:6px;
+}
+.cast-detail .skill{font-size:1.06rem;color:var(--pearl);margin:0 0 18px;white-space:pre-wrap;word-break:break-word}
+.cast-detail .word{font-size:.95rem;color:var(--ink-dim);margin:0;white-space:pre-wrap;word-break:break-word}
+.cast-extras{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:20px}
+.cast-extras img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line-soft);display:block}
+
+/* closing / footer */
+.closing{text-align:center;margin-top:92px}
+.closing .line{font-size:clamp(1.1rem,3.6vw,1.35rem);letter-spacing:.16em;color:var(--pearl);margin:0 0 8px}
+.closing .sub{color:var(--ink-dim);margin:0 0 28px;font-size:.95rem}
+footer{margin-top:64px;text-align:center;color:var(--ink-faint);font-family:var(--sans);font-size:.76rem;line-height:1.9}
+
+.mystery{
+position:fixed;right:18px;z-index:30;
+bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+width:52px;height:52px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+color:var(--pearl);text-decoration:none;font-size:1.25rem;
+border:1px solid var(--line);background:rgba(13,38,66,.82);
+box-shadow:0 10px 26px rgba(0,0,0,.45);
+}
+.mystery:hover{border-color:var(--sapphire-bright)}
+
+/* cast-only view (#cast) */
+body.cast-only .only-top{display:none}
+body:not(.cast-only) .cast-section{display:none}
+body.cast-only .cast-section{margin-top:36px}
+
+@media (max-width:640px){
+.wrap{padding:0 16px 60px}
+.hero{padding-top:30px}
+section{margin-top:58px}
+.facts{grid-template-columns:1fr}
+.cast-grid{grid-template-columns:1fr 1fr;gap:14px}
+.cast-name{font-size:1rem}
+.cast-detail{padding:16px 16px 20px}
+.tabs a{padding:6px 14px;letter-spacing:.14em;font-size:.88rem}
+}
+@media (max-width:340px){
+.cast-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-<header class="site-header">
-  <a class="logo" href="#top"><img src="assets/logo-wide.webp" alt="Egil=Sapphire"></a>
-  <button class="menu-btn" aria-label="メニュー" aria-expanded="false">☰</button>
-  <nav class="nav">
-    <a href="#about">概要</a>
-    <a href="#poster" id="nav-poster">ポスター</a>
-    <a href="cast.html">キャスト</a>
-    <a href="world.html">ワールド</a>
-    <a href="#rules">ルール</a>
-    <a href="#links">リンク</a>
-  </nav>
+
+<div class="bubbles" aria-hidden="true" id="bubbles"></div>
+
+<div class="wrap">
+<nav class="tabs" aria-label="ページ切り替え">
+<a href="#top" id="tab-top" aria-current="page">トップ</a>
+<a href="#cast" id="tab-cast">キャスト</a>
+<a href="world.html">ワールド</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero only-top" id="top">
+<p class="kicker">VRCHAT EVENT</p>
+<p class="kicker">SECRETSPACE</p>
+<h1>Egil=Sapphire</h1>
+<p class="reading">エジル=サファイア</p>
+<div class="gem" aria-hidden="true"><i></i></div>
+<p class="worldview">
+海中深くの隠れ家のような場所を訪れた貴方を、海の乙女達がお迎えします。
+彼女達はかなりの気分屋らしく、日によっておもてなしの内容が異なるようで……？
+</p>
+<ul class="chips">
+<li>1対1個室イベント</li>
+<li>#VRC_SSES</li>
+<li>隔週水曜日 22:55〜</li>
+</ul>
+<div class="hero-actions">
+<a class="btn btn-primary" id="reserve-btn" href="#" target="_blank" rel="noopener" hidden>事前予約はこちら</a>
+<a class="btn btn-ghost" href="#join">参加方法</a>
+<a class="btn btn-ghost" href="#cast">キャストを見る</a>
+<a class="btn btn-ghost" href="https://vrc.group/SSESFC.2248" target="_blank" rel="noopener">VRChatファングループ</a>
+</div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
-    <img class="hero-logo" src="assets/logo-stacked.webp" alt="Egil=Sapphire エジル=サファイア">
-    <p class="hero-date">隔週水曜日 <strong>22:55〜</strong></p>
-    <a class="btn" href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">公式Xをフォロー</a>
-  </section>
+<!-- ============ ABOUT ============ -->
+<section class="only-top" aria-labelledby="about-h">
+<div class="sec-head">
+<span class="en">ABOUT</span>
+<h2 id="about-h">イベントについて</h2>
+<div class="rule" aria-hidden="true"></div>
+</div>
+<div class="panel">
+<p>
+<strong>SecretSpace</strong>は、VRChatの<strong>1対1個室イベント</strong>です。
+海中深くの隠れ家のような場所で、海の乙女達が貴方をお迎えします。
+</p>
+<p>
+乙女達はかなりの気分屋らしく、その日によっておもてなしの内容が異なるのだとか。
+どんな時間を過ごせるかは、訪れてみてのお楽しみです。
+</p>
+<p>開催は<strong>隔週水曜日 22:55〜</strong>です。最新の開催案内は公式Xをご確認ください。</p>
+<div class="facts">
+<div class="fact">
+<span class="label">形式</span>
+<span class="value">1対1・個室</span>
+</div>
+<div class="fact">
+<span class="label">開催</span>
+<span class="value">隔週水曜日 22:55〜</span>
+</div>
+<div class="fact">
+<span class="label">公式X</span>
+<span class="value"><a href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">@vrcEgilSapphire</a></span>
+</div>
+</div>
+</div>
+</section>
 
-  <section id="about" class="section">
-    <h2>イベント概要</h2>
-    <dl class="info">
-      <div><dt>イベント名</dt><dd>Egil=Sapphire(エジル=サファイア)</dd></div>
-      <div><dt>開催日時</dt><dd>隔週水曜日 22:55〜</dd></div>
-    </dl>
-  </section>
+<!-- ============ NEXT EVENT ============ -->
+<section class="only-top" aria-labelledby="next-h">
+<div class="sec-head">
+<span class="en">NEXT EVENT</span>
+<h2 id="next-h">開催日</h2>
+<div class="rule" aria-hidden="true"></div>
+</div>
+<div class="panel next-event">
+<p class="sub">開催スケジュール</p>
+<p class="when">隔週水曜日 22:55〜</p>
+<p class="sub" id="next-sub">次回開催日は、公式Xの告知をご確認ください。</p>
+<p class="next-date" id="next-when" hidden></p>
+<p class="note" style="margin-top:14px">最新の開催案内は公式X（<a href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">@vrcEgilSapphire</a>）をご確認ください。</p>
+</div>
+</section>
 
-  <section id="poster" class="section alt">
-    <h2>ポスター</h2>
-    <figure class="poster">
-      <img src="assets/poster.webp" alt="Egil=Sapphire ポスター">
-    </figure>
-  </section>
+<!-- ============ NEWS ============ -->
+<section class="only-top" aria-labelledby="news-h">
+<div class="sec-head">
+<span class="en">NEWS</span>
+<h2 id="news-h">お知らせ</h2>
+<div class="rule" aria-hidden="true"></div>
+</div>
+<div class="panel">
+<ul class="news" id="news-list">
+<li>
+<h3>お知らせは公式Xをご確認ください</h3>
+<p>開催案内などの最新情報は、公式X <a href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">@vrcEgilSapphire</a> でお知らせします。</p>
+</li>
+</ul>
+</div>
+</section>
 
-  <section id="rules" class="section">
-    <h2>ルール・注意事項</h2>
-    <p class="muted">準備中です。公開までしばらくお待ちください。</p>
-  </section>
+<!-- ============ HOW TO JOIN ============ -->
+<section class="only-top" id="join" aria-labelledby="join-h">
+<div class="sec-head">
+<span class="en">HOW TO JOIN</span>
+<h2 id="join-h">参加方法</h2>
+<div class="rule" aria-hidden="true"></div>
+</div>
+<div class="panel">
+<p>参加方法や当日の案内は、開催ごとに公式Xでお知らせします。まずは公式Xの告知をご確認ください。</p>
+<ol class="steps" style="margin-top:20px">
+<li>
+<span class="num" aria-hidden="true"></span>
+<div>
+<h3>公式Xで開催案内を確認</h3>
+<p>開催日や参加方法などの案内は、公式X <a href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">@vrcEgilSapphire</a> をご確認ください。開催は隔週水曜日 22:55〜です。</p>
+</div>
+</li>
+<li>
+<span class="num" aria-hidden="true"></span>
+<div>
+<h3>告知の案内に沿って参加</h3>
+<p>事前予約や当日の参加手順は、公式Xの告知に記載の方法をご確認ください。</p>
+</div>
+</li>
+<li>
+<span class="num" aria-hidden="true"></span>
+<div>
+<h3>個室で海の乙女と1対1の時間を</h3>
+<p>その日のおもてなしは乙女の気分次第。静かな海の底で、ゆったりとした時間をお過ごしください。</p>
+</div>
+</li>
+</ol>
+</div>
+</section>
 
-  <section id="links" class="section alt">
-    <h2>リンク</h2>
-    <div class="links">
-      <a class="btn" href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">公式 X</a>
-      <a class="btn ghost" href="https://vrc.group/SSESFC.2248" target="_blank" rel="noopener">ファングループ(VRChat)</a>
-    </div>
-  </section>
-</main>
+<!-- ============ CAST (tab) ============ -->
+<section class="cast-section" id="cast-section" aria-labelledby="cast-h">
+<div class="sec-head">
+<span class="en">CAST</span>
+<h2 id="cast-h">キャスト</h2>
+<div class="rule" aria-hidden="true"></div>
+</div>
+<p class="note" id="cast-note" style="text-align:center;margin:-12px 0 26px" hidden>
+写真・名前を押すと「得意なこと」と「一言」が開きます。
+</p>
+<div class="panel empty-state" id="cast-empty">
+<p>キャスト情報は準備中です。</p>
+<p class="note">最新情報は公式X（<a href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">@vrcEgilSapphire</a>）をご確認ください。</p>
+</div>
+<div class="cast-grid" id="cast-grid"></div>
+</section>
 
-<footer class="site-footer">
-  <img src="assets/logo-wide.webp" alt="Egil=Sapphire">
-  <p>© 2026 Egil=Sapphire 運営 / VRChatはVRChat Inc.の商標です。</p>
+<!-- ============ CLOSING ============ -->
+<div class="closing only-top">
+<div class="gem" aria-hidden="true"><i></i></div>
+<p class="line">海の底で、お待ちしています。</p>
+<p class="sub">SecretSpace【Egil=Sapphire】（エジル=サファイア）｜隔週水曜日 22:55〜</p>
+<div class="hero-actions" style="margin-top:0">
+<a class="btn btn-primary" href="https://x.com/vrcEgilSapphire" target="_blank" rel="noopener">公式X @vrcEgilSapphire</a>
+<a class="btn btn-ghost" href="https://vrc.group/SSESFC.2248" target="_blank" rel="noopener">VRChatファングループ</a>
+<a class="btn btn-ghost" href="https://x.com/hashtag/VRC_SSES" target="_blank" rel="noopener">#VRC_SSES</a>
+<a class="btn btn-ghost" href="world.html">ワールド紹介</a>
+</div>
+</div>
+
+<footer>
+<p>SecretSpace【Egil=Sapphire】｜VRChat Event<br>© Egil=Sapphire</p>
 </footer>
-<script src="script.js"></script>
+</div>
+
+<a class="mystery" id="mystery-btn" href="#" target="_blank" rel="noopener" aria-label="謎のボタン" hidden>？</a>
+
+<script>
+"use strict";
+/* ============================================================
+Egil=Sapphire（エジル=サファイア）公式サイト
+Older Maide 公式サイトと同じ「シート／カレンダーで更新」方式。
+
+■ 接続方法（ここにIDを入れるだけ）
+- SHEET_ID: 更新用スプレッドシートのID
+（「リンクを知っている全員が閲覧可」にしておく）
+タブ名は「お知らせ」「キャスト」「設定」
+- CALENDAR_ID: 公開GoogleカレンダーのID（例: xxxx@group.calendar.google.com）
+- CALENDAR_API_KEY: Google Calendar API キー
+空欄のままなら、お知らせは公式Xへの案内、キャストは「準備中」を表示します。
+読み込みに失敗した場合も、その表示のままにします。
+
+■ シートの列
+[お知らせ] 日付 / タイトル / 内容 / 表示する
+新しい順に最大5件。内容中のURLは自動でリンクになります。
+[キャスト] 名前 / 得意なこと / 一言 / 表示する / 写真ファイルID / 追加写真1〜5
+「表示する」が空欄なら表示。写真はDriveのファイルIDでも、
+共有リンクでも、画像URLでもOK。追加写真は開いたときだけ読み込みます。
+[設定] 項目 / 値
+「事前予約フォームURL」にURLが入ったときだけ予約ボタンを表示
+（「事前予約ボタン文言」で文言変更可）。
+「謎のボタンURL」にURLが入ったときだけ右下に？ボタンを表示。
+============================================================ */
+var SHEET_ID = "";
+var CALENDAR_ID = "";
+var CALENDAR_API_KEY = "";
+
+/* ---------- small helpers ---------- */
+function $(id){ return document.getElementById(id);}
+function esc(s){
+return String(s == null? "": s)
+.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function linkify(escaped){
+return escaped.replace(/https?:\/\/[^\s<>"']+/g, function(url){
+var trail = "";
+var m = url.match(/[)\].,、。]+$/);
+if (m){ trail = m[0]; url = url.slice(0, -trail.length);}
+return '<a href="' + url + '" target="_blank" rel="noopener">' + url + "</a>" + trail;
+});
+}
+function isVisible(v){
+var s = String(v == null? "": v).trim().toLowerCase();
+if (s === "") return true; /* 空欄 = 表示 */
+return ["表示","○","◯","o","true","yes","1","on","公開"].indexOf(s)!== -1;
+}
+function isSafeHttpUrl(u){
+return /^https?:\/\/[^\s<>"']+$/i.test(String(u || "").trim());
+}
+
+/* DriveファイルID / 共有リンク / 画像URL → 表示用URL */
+function photoUrl(raw){
+var s = String(raw == null? "": raw).trim();
+if (!s) return "";
+var m = s.match(/drive\.google\.com\/file\/d\/([\w-]+)/) ||
+s.match(/[?&]id=([\w-]+)/);
+if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w1000";
+if (/^https?:\/\//i.test(s)) return s;
+if (/^[\w-]{10,}$/.test(s)) return "https://drive.google.com/thumbnail?id=" + s + "&sz=w1000";
+return "";
+}
+
+/* ---------- CSV ---------- */
+function parseCsv(text){
+var rows = [], row = [], cell = "", inQuotes = false;
+text = String(text || "").replace(/^\uFEFF/, "");
+for (var i = 0; i < text.length; i++){
+var c = text[i];
+if (inQuotes){
+if (c === '"'){
+if (text[i + 1] === '"'){ cell += '"'; i++;}
+else inQuotes = false;
+} else cell += c;
+} else if (c === '"') inQuotes = true;
+else if (c === ","){ row.push(cell); cell = "";}
+else if (c === "\n" || c === "\r"){
+if (c === "\r" && text[i + 1] === "\n") i++;
+row.push(cell); cell = "";
+if (row.length > 1 || row[0]!== "") rows.push(row);
+row = [];
+} else cell += c;
+}
+row.push(cell);
+if (row.length > 1 || row[0]!== "") rows.push(row);
+if (!rows.length) return [];
+var head = rows[0].map(function(h){ return String(h).trim();});
+return rows.slice(1).map(function(r){
+var obj = {};
+head.forEach(function(h, idx){ obj[h] = (r[idx] == null? "": String(r[idx]).trim());});
+return obj;
+});
+}
+function fetchSheet(tabName){
+var url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(SHEET_ID) +
+"/gviz/tq?tqx=out:csv&sheet=" + encodeURIComponent(tabName);
+return fetch(url).then(function(res){
+if (!res.ok) throw new Error("sheet " + res.status);
+return res.text();
+}).then(parseCsv);
+}
+
+/* ---------- cast ---------- */
+function renderCast(list){
+var grid = $("cast-grid");
+grid.innerHTML = "";
+var hasCast = !!(list && list.length);
+$("cast-empty").hidden = hasCast;
+$("cast-note").hidden = !hasCast;
+if (!hasCast) return;
+list.forEach(function(member, idx){
+var card = document.createElement("article");
+card.className = "cast-card";
+
+var toggle = document.createElement("button");
+toggle.type = "button";
+toggle.className = "cast-toggle";
+toggle.setAttribute("aria-expanded", "false");
+toggle.setAttribute("aria-controls", "cast-detail-" + idx);
+
+var photoBox = document.createElement("span");
+photoBox.className = "cast-photo";
+if (member.photo){
+var img = document.createElement("img");
+img.src = member.photo;
+img.alt = member.name + "の写真";
+img.loading = "lazy"; /* メイン写真は遅延読み込み */
+img.onerror = function(){ photoBox.textContent = "PHOTO";};
+photoBox.appendChild(img);
+} else {
+photoBox.textContent = "PHOTO";
+}
+var name = document.createElement("span");
+name.className = "cast-name";
+name.textContent = member.name;
+var hint = document.createElement("span");
+hint.className = "cast-hint";
+hint.textContent = "押すと開きます";
+toggle.appendChild(photoBox);
+toggle.appendChild(name);
+toggle.appendChild(hint);
+
+var detail = document.createElement("div");
+detail.className = "cast-detail";
+detail.id = "cast-detail-" + idx;
+detail.hidden = true;
+detail.innerHTML =
+'<span class="field-label">得意なこと</span>' +
+'<p class="skill">' + esc(member.skill || "—") + "</p>" +
+'<span class="field-label">一言</span>' +
+'<p class="word">' + esc(member.word || "—") + "</p>";
+
+var extrasLoaded = false;
+toggle.addEventListener("click", function(){
+var open = detail.hidden;
+detail.hidden =!open;
+toggle.setAttribute("aria-expanded", String(open));
+hint.textContent = open? "押すと閉じます": "押すと開きます";
+if (open &&!extrasLoaded && member.extras.length){
+extrasLoaded = true; /* 追加写真は開いたときだけ読み込む */
+var box = document.createElement("div");
+box.className = "cast-extras";
+member.extras.slice(0, 5).forEach(function(src, n){
+var im = document.createElement("img");
+im.src = src;
+im.alt = member.name + "の追加写真" + (n + 1);
+im.loading = "lazy";
+im.onerror = function(){ im.remove();};
+box.appendChild(im);
+});
+detail.appendChild(box);
+}
+});
+
+card.appendChild(toggle);
+card.appendChild(detail);
+grid.appendChild(card);
+});
+}
+
+/* ---------- news ---------- */
+function renderNews(items){
+var list = $("news-list");
+list.innerHTML = items.map(function(n){
+return "<li>" +
+(n.date? "<time>" + esc(n.date) + "</time>": "") +
+"<h3>" + esc(n.title) + "</h3>" +
+(n.body? "<p>" + linkify(esc(n.body)) + "</p>": "") +
+"</li>";
+}).join("");
+}
+function parseDateValue(s){
+var t = Date.parse(String(s || "").replace(/\//g, "-"));
+return isNaN(t)? 0: t;
+}
+
+/* ---------- settings buttons ---------- */
+function applySettings(rows){
+var map = {};
+rows.forEach(function(r){
+var key = String(r["項目"] || "").trim();
+if (key) map[key] = String(r["値"] || "").trim();
+});
+var reserveUrl = map["事前予約フォームURL"] || "";
+if (isSafeHttpUrl(reserveUrl)){
+var btn = $("reserve-btn");
+btn.href = reserveUrl;
+if (map["事前予約ボタン文言"]) btn.textContent = map["事前予約ボタン文言"];
+btn.hidden = false;
+}
+var mysteryUrl = map["謎のボタンURL"] || "";
+if (isSafeHttpUrl(mysteryUrl)){
+var m = $("mystery-btn");
+m.href = mysteryUrl;
+m.hidden = false;
+}
+}
+
+/* ---------- sheet loading (失敗時は準備中／公式X案内のまま) ---------- */
+function loadSheetData(){
+if (!SHEET_ID) return;
+fetchSheet("お知らせ").then(function(rows){
+var items = rows
+.filter(function(r){ return (r["タイトル"] || r["内容"]) && isVisible(r["表示する"]);})
+.sort(function(a, b){ return parseDateValue(b["日付"]) - parseDateValue(a["日付"]);})
+.slice(0, 5)
+.map(function(r){ return { date:r["日付"] || "", title:r["タイトル"] || "", body:r["内容"] || ""};});
+if (items.length) renderNews(items);
+}).catch(function(){ /* 公式Xへの案内を表示したまま */});
+
+fetchSheet("キャスト").then(function(rows){
+var list = rows
+.filter(function(r){ return r["名前"] && isVisible(r["表示する"]);})
+.map(function(r){
+var extras = [];
+for (var i = 1; i <= 5; i++){
+var u = photoUrl(r["追加写真" + i]);
+if (u) extras.push(u);
+}
+return {
+name: r["名前"],
+skill: r["得意なこと"] || "",
+word: r["一言"] || "",
+photo: photoUrl(r["写真ファイルID"]),
+extras: extras
+};
+});
+if (list.length) renderCast(list);
+}).catch(function(){ /* 「準備中」を表示したまま */});
+
+fetchSheet("設定").then(applySettings).catch(function(){ /* ボタンは非表示のまま */});
+}
+
+/* ---------- calendar (説明文・内部IDは表示しない) ---------- */
+function loadCalendar(){
+if (!CALENDAR_ID ||!CALENDAR_API_KEY) return;
+var url = "https://www.googleapis.com/calendar/v3/calendars/" +
+encodeURIComponent(CALENDAR_ID) + "/events" +
+"?key=" + encodeURIComponent(CALENDAR_API_KEY) +
+"&timeMin=" + encodeURIComponent(new Date().toISOString()) +
+"&singleEvents=true&orderBy=startTime&maxResults=5";
+fetch(url).then(function(res){
+if (!res.ok) throw new Error("calendar " + res.status);
+return res.json();
+}).then(function(data){
+var items = (data && data.items) || [];
+if (!items.length) return;
+var ev = items[0];
+var startRaw = (ev.start && (ev.start.dateTime || ev.start.date)) || "";
+if (!startRaw) return;
+var d = new Date(startRaw);
+if (isNaN(d.getTime())) return;
+var hasTime =!!(ev.start && ev.start.dateTime);
+var dateText = d.toLocaleDateString("ja-JP", {
+year:"numeric", month:"long", day:"numeric", weekday:"short", timeZone:"Asia/Tokyo"
+});
+var timeText = hasTime? " " + d.toLocaleTimeString("ja-JP", {
+hour:"2-digit", minute:"2-digit", hour12:false, timeZone:"Asia/Tokyo"
+}) + "〜": "";
+var nextWhen = $("next-when");
+nextWhen.textContent = "次回開催：" + dateText + timeText;
+nextWhen.hidden = false;
+$("next-sub").textContent = ev.summary? String(ev.summary): "次回開催のご案内です。";
+}).catch(function(){ /* 公式Xへの案内を表示したまま */});
+}
+
+/* ---------- tabs (#cast でキャストだけ表示) ---------- */
+function applyRoute(){
+var castOnly = location.hash === "#cast";
+document.body.classList.toggle("cast-only", castOnly);
+$("tab-top").setAttribute("aria-current", castOnly? "false": "page");
+$("tab-cast").setAttribute("aria-current", castOnly? "page": "false");
+if (!castOnly) $("tab-cast").removeAttribute("aria-current");
+else $("tab-top").removeAttribute("aria-current");
+if (location.hash === "#join") { var join = $("join"); if (join) join.scrollIntoView(); } else { window.scrollTo(0, 0); }
+}
+window.addEventListener("hashchange", applyRoute);
+
+/* ---------- bubbles ---------- */
+(function makeBubbles(){
+if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var box = $("bubbles");
+for (var i = 0; i < 16; i++){
+var s = document.createElement("span");
+var size = 5 + Math.random() * 20;
+s.style.width = size + "px";
+s.style.height = size + "px";
+s.style.left = (Math.random() * 98) + "%";
+s.style.animationDuration = (16 + Math.random() * 22) + "s";
+s.style.animationDelay = (-Math.random() * 30) + "s";
+box.appendChild(s);
+}
+})();
+
+renderCast([]);
+applyRoute();
+loadSheetData();
+loadCalendar();
+</script>
 </body>
 </html>
